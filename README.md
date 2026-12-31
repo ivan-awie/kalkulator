@@ -17,3 +17,4 @@ Log watcher: `.auto-push.log` (tidak ikut diunggah). Untuk menghentikan otomatis
 ```powershell
 Unregister-ScheduledTask -TaskName "Kalkulator Auto Push" -Confirm:$false
 ```
+Watcher memeriksa file setiap 2 detik dan mengirim perubahan setelah isi file stabil sekitar 4 detik.
