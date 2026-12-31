@@ -50,7 +50,11 @@ def ke_notasi_postfix(token):
                     raise ValueError("Operator membutuhkan angka sebelumnya.")
                 op = item
 
-            while operator and operator[-1] != "(":
+            # Operator unary (+/- di depan angka) tidak boleh langsung
+            # mengeluarkan operator pangkat yang sedang menunggu operand kanan.
+            # Ini membuat ekspresi 2^-2 terbaca sebagai 2^(-2), sedangkan
+            # -2^2 tetap dibaca sebagai -(2^2).
+            while op not in ("u+", "u-") and operator and operator[-1] != "(":
                 top = operator[-1]
                 if (prioritas[top] > prioritas[op] or
                     (prioritas[top] == prioritas[op] and op not in right_associative)):
@@ -107,7 +111,11 @@ def hitung_postfix(postfix):
 
 
 def kalkulator(ekspresi):
-    return hitung_postfix(ke_notasi_postfix(tokenisasi(ekspresi)))
+    hasil = hitung_postfix(ke_notasi_postfix(tokenisasi(ekspresi)))
+    import math
+    if isinstance(hasil, complex) or not math.isfinite(hasil):
+        raise ValueError("Hasil perhitungan tidak berupa bilangan real yang terbatas.")
+    return hasil
 
 
 if __name__ == "__main__":

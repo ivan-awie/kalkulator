@@ -1,75 +1,84 @@
-"""Tempat pengembangan fitur bangun ruang."""
+"""Perhitungan volume dan luas permukaan bangun ruang."""
+
+import math
+
+
+def angka_positif(pesan):
+    while True:
+        teks = input(pesan).strip().replace(",", ".")
+        try:
+            nilai = float(teks)
+            if not math.isfinite(nilai) or nilai <= 0:
+                print("Nilai harus berupa angka lebih besar dari 0.")
+                continue
+            return nilai
+        except ValueError:
+            print("Input tidak valid. Masukkan angka, misalnya 12 atau 12.5.")
+
 
 def kubus():
-    """Menghitung volume dan luas permukaan kubus."""
-    S = float(input("Masukkan panjang sisi kubus: "))
-    volume = S ** 3
-    luas_permukaan = 6 * S ** 2
-    print(f"Kubus dengan sisi {S} memiliki volume {volume} dan luas permukaan {luas_permukaan}.")
+    s = angka_positif("Masukkan panjang sisi kubus: ")
+    volume, luas = s ** 3, 6 * s ** 2
+    print(f"Kubus: volume = {volume:g}, luas permukaan = {luas:g}.")
+
 
 def balok():
-    """Menghitung volume dan luas permukaan balok."""
-    P = float(input("Masukkan panjang balok: "))
-    L = float(input("Masukkan lebar balok: "))
-    T = float(input("Masukkan tinggi balok: "))
-    volume = P * L * T
-    luas_permukaan = 2 * (P * L + P * T + L * T)
-    print(f"Balok dengan panjang {P}, lebar {L}, dan tinggi {T} memiliki volume {volume} dan luas permukaan {luas_permukaan}.")
+    p = angka_positif("Masukkan panjang balok: ")
+    l = angka_positif("Masukkan lebar balok: ")
+    t = angka_positif("Masukkan tinggi balok: ")
+    volume = p * l * t
+    luas = 2 * (p*l + p*t + l*t)
+    print(f"Balok: volume = {volume:g}, luas permukaan = {luas:g}.")
+
 
 def tabung():
-    """Menghitung volume dan luas permukaan tabung."""
-    r = float(input("Masukkan jari-jari tabung: "))
-    T = float(input("Masukkan tinggi tabung: "))
-    if r % 7 == 0:
-        volume = (22 / 7) * r ** 2 * T
-        luas_permukaan = 2 * (22 / 7) * r * (r + T)
-    else:
-        volume = 3.14 * r ** 2 * T
-        luas_permukaan = 2 * 3.14 * r * (r + T)
-    print(f"Tabung dengan jari-jari {r} dan tinggi {T} memiliki volume {volume} dan luas permukaan {luas_permukaan}.")
+    r = angka_positif("Masukkan jari-jari tabung: ")
+    t = angka_positif("Masukkan tinggi tabung: ")
+    volume = math.pi * r ** 2 * t
+    luas = 2 * math.pi * r * (r + t)
+    print(f"Tabung: volume = {volume:g}, luas permukaan = {luas:g}.")
+
 
 def kerucut():
-    """Menghitung volume dan luas permukaan kerucut."""
-    J = float(input("Masukkan jari-jari kerucut: "))
-    T = float(input("Masukkan tinggi kerucut: "))
-    if J % 7 == 0:
-        volume = (22 / 7) * J ** 2 * T / 3
-        luas_permukaan = (22 / 7) * J * (J + ((J ** 2 + T ** 2) ** 0.5))
-    else:
-        volume = 3.14 * J ** 2 * T / 3
-        luas_permukaan = 3.14 * J * (J + ((J ** 2 + T ** 2) ** 0.5))
-    print(f"Kerucut dengan jari-jari {J} dan tinggi {T} memiliki volume {volume} dan luas permukaan {luas_permukaan}.")
+    r = angka_positif("Masukkan jari-jari kerucut: ")
+    t = angka_positif("Masukkan tinggi kerucut: ")
+    garis_pelukis = math.hypot(r, t)
+    volume = math.pi * r ** 2 * t / 3
+    luas = math.pi * r * (r + garis_pelukis)
+    print(f"Kerucut: volume = {volume:g}, luas permukaan = {luas:g}.")
+
 
 def bola():
-    """Menghitung volume dan luas permukaan bola."""
-    r = float(input("Masukkan jari-jari bola: "))
-    if r % 7 == 0:
-        volume = (4 / 3) * (22 / 7) * r ** 3
-        luas_permukaan = 4 * (22 / 7) * r ** 2
-    else:
-        volume = (4 / 3) * 3.14 * r ** 3
-        luas_permukaan = 4 * 3.14 * r ** 2
-    print(f"Bola dengan jari-jari {r} memiliki volume {volume} dan luas permukaan {luas_permukaan}.")
+    r = angka_positif("Masukkan jari-jari bola: ")
+    volume = 4 / 3 * math.pi * r ** 3
+    luas = 4 * math.pi * r ** 2
+    print(f"Bola: volume = {volume:g}, luas permukaan = {luas:g}.")
+
 
 def run():
-    """Menjalankan fitur bangun ruang."""
-    A = True
-    while A:
-        print("=== PENGUKURAN BANGUN RUANG ===")
-        print("0. Kembali ke menu utama atau keluar. \n1. Kubus \n2. Balok \n3. Tabung \n4. Kerucut \n5. Bola")
-        bagun = input("Pilih bangun ruang (1-5): ").strip()
-        if bagun == "0" or bagun == "kembali":
-            A = False
-        elif bagun == "1" or bagun == "kubus":
-            kubus()
-        elif bagun == "2" or bagun == "balok":
-            balok()
-        elif bagun == "3" or bagun == "tabung":
-            tabung()  
-        elif bagun == "4" or bagun == "kerucut":
-            kerucut()
-        elif bagun == "5" or bagun == "bola":
-            bola()
+    menu = {
+        "1": ("kubus", kubus),
+        "2": ("balok", balok),
+        "3": ("tabung", tabung),
+        "4": ("kerucut", kerucut),
+        "5": ("bola", bola),
+    }
+    while True:
+        print("\n=== PENGUKURAN BANGUN RUANG ===")
+        for nomor, (nama, _) in menu.items():
+            print(f"{nomor}. {nama.title()}")
+        print("0. Kembali ke menu utama")
+        pilihan = input("Pilih bangun ruang (0-5): ").strip().lower()
+        if pilihan in ("0", "kembali"):
+            return
+        if pilihan not in menu:
+            print("Pilihan tidak valid. Silakan pilih 0 sampai 5.")
+            continue
+        try:
+            menu[pilihan][1]()
+        except (ValueError, OverflowError) as error:
+            print("Kesalahan:", error)
+
 
 if __name__ == "__main__":
     run()
