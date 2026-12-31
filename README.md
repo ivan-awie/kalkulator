@@ -19,3 +19,4 @@ Unregister-ScheduledTask -TaskName "Kalkulator Auto Push" -Confirm:$false
 ```
 Watcher memeriksa file setiap 2 detik dan mengirim perubahan setelah isi file stabil sekitar 4 detik.
 Jika push gagal, jalankan `git push origin main` setelah koneksi pulih.
+Watcher berhenti saat sesi Windows berakhir dan mulai lagi setelah Anda masuk kembali.
