@@ -1,0 +1,19 @@
+# Kalkulator
+
+Proyek Python untuk kalkulator ekspresi, konversi suhu, dan perhitungan bangun datar serta bangun ruang.
+
+## Menjalankan
+
+```powershell
+python utama.py
+```
+
+## Push otomatis
+
+Di komputer Windows ini, tugas `Kalkulator Auto Push` memantau perubahan file, menunggu penyimpanan selesai, lalu membuat commit dan mengirimkannya ke GitHub. Repository ini bersifat publik; perubahan yang berhasil dipush dapat dilihat siapa saja. Push memerlukan koneksi internet dan autentikasi GitHub yang aktif.
+
+Log watcher: `.auto-push.log` (tidak ikut diunggah). Untuk menghentikan otomatisasi:
+
+```powershell
+Unregister-ScheduledTask -TaskName "Kalkulator Auto Push" -Confirm:$false
+```
